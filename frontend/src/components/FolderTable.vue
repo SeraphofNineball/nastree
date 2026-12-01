@@ -67,7 +67,7 @@ const columns: { key: string; label: string; defaultDir: SortDir; align?: 'left'
           :class="{ clickable: n.isDir }"
           @click="n.isDir && emit('enter', n.path)"
         >
-          <td class="name-col">
+          <td class="name-col" :title="n.name">
             <span class="icon">{{ n.isDir ? '📁' : '📄' }}</span>{{ n.name }}
           </td>
           <td class="num">{{ formatBytes(n.size) }}</td>
@@ -100,43 +100,44 @@ const columns: { key: string; label: string; defaultDir: SortDir; align?: 'left'
 }
 table {
   width: 100%;
+  min-width: 690px;
   table-layout: fixed;
   font-size: 13px;
 }
-th:nth-child(1),
-td:nth-child(1) {
-  width: 24%;
-}
+/* Wide enough for what each holds; the name takes the rest, and a pane too
+   narrow for them all scrolls. */
 th:nth-child(2),
 td:nth-child(2) {
-  width: 12%;
+  width: 80px;
 }
 th:nth-child(3),
 td:nth-child(3) {
-  width: 10%;
+  width: 62px;
 }
 th:nth-child(4),
 td:nth-child(4) {
-  width: 10%;
+  width: 62px;
 }
 th:nth-child(5),
 td:nth-child(5) {
-  width: 10%;
+  width: 74px;
 }
 th:nth-child(6),
 td:nth-child(6) {
-  width: 18%;
+  width: 180px;
 }
 th:nth-child(7),
 td:nth-child(7) {
-  width: 16%;
+  width: 106px;
 }
 thead th {
   position: sticky;
   top: 0;
   background: var(--surface-1);
   text-align: right;
-  padding: 8px 10px;
+  padding: 8px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--gridline);
@@ -160,7 +161,9 @@ thead th.active {
   margin-left: 2px;
 }
 td {
-  padding: 6px 10px;
+  padding: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-align: right;
   border-bottom: 1px solid var(--gridline);
   white-space: nowrap;
@@ -168,9 +171,6 @@ td {
 }
 td.name-col {
   text-align: left;
-  max-width: 260px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .icon {
   margin-right: 6px;
@@ -198,6 +198,7 @@ tr.clickable:hover td {
 }
 .pct-label {
   position: relative;
+  display: block;
   font-size: 11px;
   line-height: 14px;
   color: var(--text-secondary);

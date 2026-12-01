@@ -245,7 +245,7 @@ onUnmounted(() => {
 }
 .panes {
   display: grid;
-  grid-template-columns: 220px 3fr 2fr;
+  grid-template-columns: 200px 5fr 3fr;
   gap: 12px;
   height: 28vh;
   min-height: 220px;
